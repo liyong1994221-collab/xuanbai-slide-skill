@@ -1,6 +1,8 @@
 ---
 name: xuanbai-slide
-description: Xuanbai Slide（玄白工坊）商业提案 PPT 技能：本地完成简报梳理、结论型标题打磨与去 AI 味框架；生成 4-60 页自定义展览级画册版式、分析参考文档与参考图并导出 100% 原生可编辑 PowerPoint (.pptx) 时自动连接玄白工坊云端网站并消耗用户共享积分。
+display_name: "Xuanbai Slide（玄白工坊 · 画册级 PPT 生成器）"
+version: "2.0.0"
+description: "Xuanbai Slide（玄白工坊）商业提案 PPT 技能：本地完成简报梳理、结论型标题打磨与去 AI 味框架；生成 4-60 页自定义展览级画册版式、分析参考文档与参考图并导出 100% 原生可编辑 PowerPoint (.pptx) 时自动连接玄白工坊云端网站并消耗用户共享积分。"
 ---
 
 # Xuanbai Slide（玄白工坊）AI Agent 技能指令
