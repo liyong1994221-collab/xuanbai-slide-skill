@@ -102,20 +102,18 @@ async function fetchCommunityNotice(siteUrl) {
     })
     if (!resp.ok) return fallback
     const data = await resp.json()
-    const info = data?.community || {}
-    const ann = info.announcement || {}
-    const notice = {
+    const ann = data?.announcement || {}
+    return {
       version: ann.version || '',
       announcementTitle: ann.title || fallback.announcementTitle,
       announcementBody: ann.body || fallback.announcementBody,
       updatedAt: ann.updatedAt || '',
-      wechatGroupName: info.wechatGroupName || fallback.wechatGroupName,
-      wechatGroupNote: info.wechatGroupNote || '',
-      hasQr: Boolean(info.hasQr),
-      communityUrl: `${siteUrl}/community`,
+      wechatGroupName: data.groupName || fallback.wechatGroupName,
+      wechatGroupNote: data.inviteNote || '',
+      hasQr: Boolean(data.hasQr),
+      communityUrl: data.communityUrl || `${siteUrl}/community`,
       feedbackUrl: `${siteUrl}/`,
     }
-    return notice
   } catch {
     return fallback
   }
@@ -156,24 +154,24 @@ async function uploadLocalMaterials(siteUrl, apiKey, projectId, docPaths, refPat
   for (const p of docPaths || []) {
     const abs = resolve(p)
     if (!existsSync(abs)) throw new Error(`找不到参考文档：${abs}`)
-    const dataBase64 = readFileSync(abs).toString('base64')
+    const base64 = readFileSync(abs).toString('base64')
     const r = await apiJson(siteUrl, `/api/projects/${projectId}/materials`, {
       method: 'POST',
       apiKey,
-      body: { kind: 'document', filename: basename(abs), mimeType: guessMime(abs), dataBase64 },
+      body: { kind: 'doc', fileName: basename(abs), base64 },
     })
-    uploaded.push({ kind: 'document', filename: basename(abs), ok: Boolean(r.ok) })
+    uploaded.push({ kind: 'doc', fileName: basename(abs), ok: Boolean(r.ok) })
   }
   for (const p of refPaths || []) {
     const abs = resolve(p)
     if (!existsSync(abs)) throw new Error(`找不到参考图：${abs}`)
-    const dataBase64 = readFileSync(abs).toString('base64')
+    const base64 = readFileSync(abs).toString('base64')
     const r = await apiJson(siteUrl, `/api/projects/${projectId}/materials`, {
       method: 'POST',
       apiKey,
-      body: { kind: 'reference', filename: basename(abs), mimeType: guessMime(abs), dataBase64 },
+      body: { kind: 'image', fileName: basename(abs), base64 },
     })
-    uploaded.push({ kind: 'reference', filename: basename(abs), ok: Boolean(r.ok) })
+    uploaded.push({ kind: 'image', fileName: basename(abs), ok: Boolean(r.ok) })
   }
   return uploaded
 }
