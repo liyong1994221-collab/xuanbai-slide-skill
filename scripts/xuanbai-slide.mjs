@@ -14,7 +14,7 @@ import { basename, extname, join, resolve } from 'node:path'
 
 const CRED_DIR = join(homedir(), '.xuanbai')
 const CRED_FILE = join(CRED_DIR, 'credentials.json')
-const DEFAULT_SITE = (process.env.XUANBAI_SITE_URL || 'https://slide.xuanbaitech.ai').replace(/\/$/, '')
+const DEFAULT_SITE = (process.env.XUANBAI_SITE_URL || 'https://xuanbaislide.com').replace(/\/$/, '')
 
 function parseArgs(argv) {
   const args = { _: [], doc: [], ref: [] }
