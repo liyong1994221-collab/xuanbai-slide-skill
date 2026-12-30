@@ -77,6 +77,6 @@ xuanbai-slide-skill/
   <img src="assets/wechat-qr.png" width="210" alt="扫码添加玄白工坊官方微信" />
 </p>
 
-- **微信号**：`wxid_51ieub9kigpt22`（建议直接微信扫码添加）
+- **微信号**：`xuanbai_slide`（支持微信直接搜索或扫码添加，备注「玄白工坊」拉进交流群）
 - **实时微信名片与最新公告**：https://slide.xuanbaitech.ai/community
 - **在线提交改进建议**：登录玄白工坊工作台点击底部「问题与建议反馈」，被采纳的改进建议将自动获赠积分奖励。
