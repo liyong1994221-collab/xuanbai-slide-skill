@@ -184,7 +184,7 @@ async function waitForJob(siteUrl, apiKey, jobId) {
     process.stderr.write(`[${String(job.progress).padStart(3, ' ')}%] ${job.stepLabel}\n`)
     if (job.status === 'completed') return job
     if (job.status === 'failed') {
-      throw new Error(job.errorMessage || '云端任务执行失败，预扣积分已全额退还')
+      throw new Error(job.errorMessage || '当前任务暂未完成，请稍后重试')
     }
     await sleep(1200)
   }
