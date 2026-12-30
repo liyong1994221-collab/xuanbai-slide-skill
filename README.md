@@ -18,7 +18,32 @@
 
 ---
 
-## 快速安装（Quick Start）
+## 方式一：远程 MCP 一键直连（推荐 · 零下载支持 WorkBuddy / Cherry Studio / Trae / Cursor / 豆包扣子）
+
+无需克隆仓库或安装 Node.js！前往 **https://xuanbaislide.com** 注册/登录（新用户赠体验积分），在「积分钱包 → Skill 密钥」创建一个 `xb_live_...` 密钥后直接挂载：
+
+```bash
+# WorkBuddy（腾讯 CodeBuddy）一行接入
+codebuddy mcp add --transport http xuanbai-slide https://xuanbaislide.com/mcp --header "Authorization: Bearer <你的xb_live_密钥>"
+```
+
+```json
+{
+  "mcpServers": {
+    "xuanbai-slide": {
+      "type": "streamable-http",
+      "url": "https://xuanbaislide.com/mcp",
+      "headers": { "Authorization": "Bearer <你的xb_live_密钥>" }
+    }
+  }
+}
+```
+
+- **扣子（Coze.cn → 发布至豆包）/ Dify / 阿里百炼 / 腾讯元器**：直接导入 OpenAPI 3.1 地址 `https://xuanbaislide.com/openapi.json` 即可自动识别 5 个云端工具并支持 72 小时直链下载可编辑 `.pptx`。
+
+---
+
+## 方式二：安装 Agent Skill（Quick Start）
 
 ### 1. 克隆到你的 Agent 技能目录
 
@@ -33,8 +58,8 @@ git clone https://github.com/liyong1994221-collab/xuanbai-slide-skill.git ~/.cla
 ### 2. 登录关联玄白工坊网站（首次使用）
 
 ```bash
-# 将 --site 替换为玄白工坊官方独立站点域名（默认读取环境变量 XUANBAI_SITE_URL）
-node scripts/xuanbai-slide.mjs login --site https://slide.xuanbaitech.ai
+# 默认直连玄白工坊独立站 https://xuanbaislide.com
+node scripts/xuanbai-slide.mjs login --site https://xuanbaislide.com
 ```
 
 运行后会生成一个一次性授权链接，在浏览器中打开玄白工坊网站登录（或注册领取体验积分）并点击「确认授权」，终端即可自动保存专属 API Key 至 `~/.xuanbai/credentials.json`。
@@ -78,5 +103,5 @@ xuanbai-slide-skill/
 </p>
 
 - **微信号**：`xuanbai_slide`（支持微信直接搜索或扫码添加，备注「玄白工坊」拉进交流群）
-- **实时微信名片与最新公告**：https://slide.xuanbaitech.ai/community
-- **在线提交改进建议**：登录玄白工坊工作台点击底部「问题与建议反馈」，被采纳的改进建议将自动获赠积分奖励。
+- **实时微信名片与最新公告**：https://xuanbaislide.com/community
+- **在线提交改进建议**：登录玄白工坊工作台（https://xuanbaislide.com）点击底部「问题与建议反馈」，被采纳的改进建议将自动获赠积分奖励。
