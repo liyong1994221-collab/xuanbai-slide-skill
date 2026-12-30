@@ -46,9 +46,10 @@ node scripts/xuanbai-slide.mjs generate --brief "<整理后的完整简报>" --p
 ---
 
 ## 环境变量配置
-- `XUANBAI_SITE_URL`：玄白工坊独立站点地址（默认 `https://slide.xuanbaitech.ai`，本地测试可设为 `http://127.0.0.1:8790`）。
+- `XUANBAI_SITE_URL`：玄白工坊独立站点地址（默认 `https://xuanbaislide.com`，本地测试可设为 `http://127.0.0.1:8790`）。
 - `XUANBAI_API_KEY`：可选，若已在环境变量配置 `xb_live_...` 密钥，则优先使用环境变量，无需重复登录。
+- 如客户端支持远程 MCP（如 WorkBuddy / Cherry Studio / Trae / Cursor），也可直接挂载 `https://xuanbaislide.com/mcp`。
 
 ---
 
-官方微信（扫码或搜微信号 `xuanbai_slide`，备注「玄白工坊」拉进创作者交流群）：https://slide.xuanbaitech.ai/community
+官方微信（扫码或搜微信号 `xuanbai_slide`，备注「玄白工坊」拉进创作者交流群）：https://xuanbaislide.com/community
