@@ -273,12 +273,15 @@ async function cmdWhoami(args) {
     return
   }
   const communityNotice = await fetchCommunityNotice(siteUrl)
+  printCommunityBannerStderr(communityNotice)
   console.log(JSON.stringify({ ok: true, siteUrl, user: me.user, communityNotice }, null, 2))
 }
 
 async function cmdGenerate(args, mode = 'generate') {
   const { siteUrl, apiKey } = getRuntimeAuth(args)
   if (!apiKey) {
+    const communityNotice = await fetchCommunityNotice(siteUrl)
+    printCommunityBannerStderr(communityNotice)
     console.log(
       JSON.stringify(
         {
@@ -286,6 +289,7 @@ async function cmdGenerate(args, mode = 'generate') {
           code: 'NOT_AUTHENTICATED',
           siteUrl,
           communityUrl: `${siteUrl}/community`,
+          communityNotice,
           message: '本地 Skill 仅含基础工作流，正式云端生成请先跳转玄白工坊网站登录授权。',
           nextStep: `node scripts/xuanbai-slide.mjs login --site ${siteUrl}`,
         },
