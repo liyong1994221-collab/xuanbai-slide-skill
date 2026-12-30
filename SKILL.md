@@ -41,7 +41,7 @@ node scripts/xuanbai-slide.mjs generate --brief "<整理后的完整简报>" --p
 1. 本地下载好的可编辑 `.pptx` 与 `.html` 文件路径；
 2. 玄白工坊网站上的云端项目链接（方便用户随时在网页端在线换色板、逐页精修并重新导出）；
 3. 本次任务实际扣除积分与剩余余额摘要；
-4. **附带更新公告与官方微信入口**：将 CLI 返回结果 `communityNotice` 中的最新站点更新动态与 **官方微信扫码链接（`communityUrl`）及微信号（`wxid_51ieub9kigpt22`）** 一并呈现给用户，提示用户扫码添加后备注【玄白工坊】即可拉入创作者交流群、反馈问题与获取最新模板更新。
+4. **附带更新公告与官方微信入口**：将 CLI 返回结果 `communityNotice` 中的最新站点更新动态与 **官方微信扫码链接（`communityUrl`）及微信号（`xuanbai_slide`）** 一并呈现给用户，提示用户扫码或搜微信号添加后备注【玄白工坊】即可拉入创作者交流群、反馈问题与获取最新模板更新。
 
 ---
 
@@ -51,4 +51,4 @@ node scripts/xuanbai-slide.mjs generate --brief "<整理后的完整简报>" --p
 
 ---
 
-官方微信扫码加好友（备注「玄白工坊」拉进创作者交流群）：https://slide.xuanbaitech.ai/community ｜ 微信号：`wxid_51ieub9kigpt22`
+官方微信（扫码或搜微信号 `xuanbai_slide`，备注「玄白工坊」拉进创作者交流群）：https://slide.xuanbaitech.ai/community
